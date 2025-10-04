@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text to Handwritten Notes</title>
+
+  <!-- Handwritten Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Homemade+Apple&family=Indie+Flower&family=Reenie+Beanie&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+</head>
+<body>
+  <div class="container">
+
+    <!-- SIGNUP PAGE -->
+    <div id="signupPage">
+      <h2> Signup</h2>
+      <label>Username</label>
+      <input type="text" id="signupUsername" required>
+      <label>Password</label>
+      <input type="password" id="signupPassword" required>
+      <button onclick="signup()">Signup</button>
+      <div class="toggle-link" onclick="showLogin()">Already have an account? Login</div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="hidden">
+      <h2> Login</h2>
+      <label>Username</label>
+      <input type="text" id="loginUsername" required>
+      <label>Password</label>
+      <input type="password" id="loginPassword" required>
+      <button onclick="login()">Login</button>
+      <div class="toggle-link" onclick="showSignup()">Don't have an account? Signup</div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="appPage" class="hidden">
+      <h2> Text to Handwritten Notes</h2>
+      <form>
+        <label>Enter Text</label>
+        <textarea id="text" placeholder="Type or paste your content here..." required></textarea>
+
+        <!-- File Upload -->
+        <label>Upload File (.txt, .pdf, .doc, .docx)</label>
+        <input type="file" id="fileInput" accept=".txt,.pdf,.doc,.docx">
+
+        <label>Select Font</label>
+        <select id="font">
+          <option value="'Indie Flower', cursive">Indie Flower</option>
+          <option value="'Reenie Beanie', cursive">Reenie Beanie</option>
+          <option value="'Patrick Hand', cursive">Patrick Hand</option>
+          <option value="'Homemade Apple', cursive">Homemade Apple</option>
+        </select>
+ 
+        <label>Select Ink Color</label>
+        <input type="color" id="color" value="#000000" required>
+
+        <button type="button" onclick="generateNote()">Generate Handwritten Preview</button>
+        <button type="reset" class="btn-secondary" onclick="clearPreview()">Clear</button>
+      </form>
+
+      <div class="preview" id="preview">
+        Your handwritten preview will appear here.
+      </div>
+       
+      <!-- Download -->
+      <div class="download-buttons">
+        <button type="button" onclick="downloadPDF()">Download PDF</button>
+        <button type="button" onclick="downloadImage()">Download Image</button>
+      </div>
+
+      <button class="btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

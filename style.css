@@ -1,0 +1,156 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container Card */
+.container {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0px 8px 24px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 640px;
+  padding: 30px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1e293b;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Form Elements */
+form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+}
+
+textarea, input, select, button {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #f9fafb;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+textarea { 
+  resize: vertical; 
+  height: 130px; 
+}
+
+/* Hover & Focus Animations */
+textarea:focus, input:focus, select:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0px 0px 8px rgba(99,102,241,0.3);
+  outline: none;
+  transform: scale(1.01);
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 10px;
+  margin-top: 18px;
+  padding: 12px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #4338ca, #1d4ed8);
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 12px rgba(37,99,235,0.3);
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+.btn-secondary:hover {
+  background: #e5e7eb;
+  transform: translateY(-2px);
+}
+
+/* Notebook Preview */
+.preview {
+  margin-top: 25px;
+  padding: 40px 30px 40px 65px;
+  border: 1px solid #bbb;
+  border-radius: 12px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #fff,
+    #fff 28px,
+    #dbeafe 28px,
+    #dbeafe 29px
+  );
+  position: relative;
+  font-style: normal;
+  line-height: 28px;
+  min-height: 420px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  text-align: left;
+  box-shadow: inset 0px 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Red Vertical Margin Line */
+.preview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50px;
+  width: 2px;
+  height: 100%;
+  background: #f87171;
+}
+
+.download-buttons { 
+  display:flex; 
+  gap:10px; 
+  margin-top:15px; 
+}
+
+.hidden { display:none; }
+
+.toggle-link { 
+  text-align:center; 
+  margin-top:20px; 
+  color:#2563eb; 
+  font-weight: 600;
+  cursor:pointer; 
+  transition: color 0.3s ease;
+}
+.toggle-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
